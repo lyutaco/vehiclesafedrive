@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a2a">
+    <meta name="description" content="A responsive safe-driving community and vehicle incident prototype.">
+    <title>SafeDrive — safer journeys together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="SafeDrive home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SafeDrive</span>
+      </a>
+      <div class="header-actions">
+        <span class="demo-badge" data-i18n="demoMode">DEMO MODE</span>
+        <label class="sr-only" for="language" data-i18n="language">Language</label>
+        <select id="language" class="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" data-i18n="communityNetwork">COMMUNITY ROAD NETWORK</p>
+          <h1 data-i18n="welcomeTitle">Safer journeys, together.</h1>
+          <p class="welcome-copy" data-i18n="welcomeCopy">Share road conditions, keep trusted people close, and get clear next steps when something goes wrong.</p>
+        </div>
+        <div class="connection-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="localDemo">Local demo · no live connection</span>
+        </div>
+      </section>
+
+      <div id="storage-warning" class="notice notice-warning" role="status" hidden></div>
+      <div id="live-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="dashboard-grid">
+        <section class="panel traffic-panel" aria-labelledby="traffic-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="communityUpdates">COMMUNITY UPDATES</p>
+              <h2 id="traffic-heading" data-i18n="nearbyTraffic">Nearby traffic</h2>
+            </div>
+            <span class="live-label"><span class="status-dot" aria-hidden="true"></span><span data-i18n="sampleFeed">SAMPLE FEED</span></span>
+          </div>
+          <p class="panel-intro" data-i18n="trafficIntro">Demo reports from the community. Live nearby sharing is not connected.</p>
+          <div id="traffic-feed" class="traffic-feed"></div>
+          <form id="report-form" class="report-form">
+            <h3 data-i18n="shareUpdate">Share a road update</h3>
+            <label for="report-type" data-i18n="reportType">Update type</label>
+            <select id="report-type" required>
+              <option value="hazard" data-i18n="hazard">Road hazard</option>
+              <option value="congestion" data-i18n="congestion">Heavy traffic</option>
+              <option value="closure" data-i18n="closure">Road closure</option>
+            </select>
+            <label for="report-location" data-i18n="location">Road or location</label>
+            <input id="report-location" type="text" maxlength="100" required data-i18n-placeholder="locationPlaceholder" placeholder="e.g. North bridge">
+            <label for="report-details" data-i18n="details">Details</label>
+            <textarea id="report-details" rows="2" maxlength="240" required data-i18n-placeholder="detailsPlaceholder" placeholder="What should other drivers know?"></textarea>
+            <button class="button button-primary" type="submit" data-i18n="postUpdate">Post update</button>
+          </form>
+        </section>
+
+        <section class="panel map-panel" aria-labelledby="map-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="areaOverview">AREA OVERVIEW</p>
+              <h2 id="map-heading" data-i18n="roadView">Road view</h2>
+            </div>
+            <span class="map-chip" data-i18n="preview">PREVIEW</span>
+          </div>
+          <div class="map-canvas" role="img" data-i18n-aria="mapDescription" aria-label="Illustrated road preview with sample report markers">
+            <svg class="map-art" viewBox="0 0 640 350" aria-hidden="true">
+              <path class="map-park" d="M0 20h150l36 67-50 47-90-12L0 162zM468 0h172v118l-74 35-63-36zM454 244l84-35 102 37v104H473z"/>
+              <path class="map-road-outline" d="M-20 240C110 180 158 295 280 232S478 113 665 155"/>
+              <path class="map-road" d="M-20 240C110 180 158 295 280 232S478 113 665 155"/>
+              <path class="map-road-center" d="M-20 240C110 180 158 295 280 232S478 113 665 155"/>
+              <path class="map-road-outline secondary" d="M228 -20C245 73 362 111 348 197S292 278 317 370"/>
+              <path class="map-road secondary" d="M228 -20C245 73 362 111 348 197S292 278 317 370"/>
+              <path class="map-road-center secondary" d="M228 -20C245 73 362 111 348 197S292 278 317 370"/>
+              <path class="map-road-outline secondary" d="M505 -12C459 71 476 212 560 365"/>
+              <path class="map-road secondary" d="M505 -12C459 71 476 212 560 365"/>
+              <circle class="map-marker marker-alert" cx="279" cy="232" r="13"/>
+              <circle class="map-marker marker-info" cx="454" cy="162" r="10"/>
+              <circle class="map-marker marker-you" cx="348" cy="197" r="10"/>
+            </svg>
+            <div class="map-legend">
+              <span><i class="legend-dot legend-danger"></i><span data-i18n="hazardMarker">Hazard</span></span>
+              <span><i class="legend-dot legend-info"></i><span data-i18n="trafficMarker">Traffic</span></span>
+              <span><i class="legend-dot legend-you"></i><span data-i18n="youMarker">You · demo</span></span>
+            </div>
+          </div>
+          <p class="map-disclaimer" data-i18n="mapDisclaimer">Illustration only. Location access and live maps are not enabled.</p>
+        </section>
+
+        <section class="panel sensor-panel" aria-labelledby="sensor-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="vehicleSafety">VEHICLE SAFETY</p>
+              <h2 id="sensor-heading" data-i18n="smokeDetection">Smoke detection</h2>
+            </div>
+            <span id="sensor-status" class="sensor-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="sensorStandby">STANDBY</span></span>
+          </div>
+          <p class="panel-intro" data-i18n="sensorIntro">A real smoke sensor is not connected. Use the test to preview the alert workflow.</p>
+          <div id="smoke-alert" class="smoke-alert" hidden>
+            <div class="alert-title"><span class="alert-icon" aria-hidden="true">!</span><strong data-i18n="smokeAlertTitle">Possible smoke detected</strong></div>
+            <p data-i18n="smokeAdvice">Pull over somewhere safe, switch off the engine if safe to do so, and move away from the vehicle. Contact local emergency services if there is fire or immediate danger.</p>
+            <p class="alert-disclaimer" data-i18n="smokeNoSend">Demo alert only. No emergency service or manufacturer has been contacted.</p>
+            <button id="reset-smoke" class="text-button reset-smoke" type="button" data-i18n="resetSensor">Acknowledge and reset demo sensor</button>
+          </div>
+          <button id="smoke-test" class="button button-danger" type="button" data-i18n="testSmoke">Simulate smoke detection</button>
+          <div class="queue-summary">
+            <span class="queue-icon" aria-hidden="true">↗</span>
+            <div><strong data-i18n="manufacturerQueue">Manufacturer report queue</strong><p data-i18n="queueExplanation">Smoke tests are saved locally as pending reports; no data is transmitted.</p></div>
+            <span id="queue-count" class="count-badge">0</span>
+          </div>
+          <div id="manufacturer-queue" class="manufacturer-queue"></div>
+        </section>
+
+        <section class="panel emergency-panel" aria-labelledby="emergency-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="trustedContacts">TRUSTED CONTACTS</p>
+              <h2 id="emergency-heading" data-i18n="emergencyHelp">Emergency help</h2>
+            </div>
+            <span class="contact-icon" aria-hidden="true">♡</span>
+          </div>
+          <p class="panel-intro" data-i18n="emergencyIntro">Choose who should be included in an emergency message. This prototype prepares a message but cannot send it.</p>
+          <div id="contacts-list" class="contacts-list"></div>
+          <form id="contact-form" class="contact-form">
+            <h3 data-i18n="addContact">Add a trusted contact</h3>
+            <div class="contact-fields">
+              <label><span data-i18n="contactName">Name</span><input id="contact-name" type="text" maxlength="60" required data-i18n-placeholder="namePlaceholder" placeholder="Contact name"></label>
+              <label><span data-i18n="phoneNumber">Phone number</span><input id="contact-phone" type="tel" maxlength="30" required data-i18n-placeholder="phonePlaceholder" placeholder="+1 555 0100"></label>
+            </div>
+            <button class="button button-secondary" type="submit" data-i18n="saveContact">Save contact</button>
+          </form>
+          <label for="emergency-details" class="field-label" data-i18n="emergencyNote">Emergency note (optional)</label>
+          <textarea id="emergency-details" rows="2" maxlength="240" data-i18n-placeholder="emergencyPlaceholder" placeholder="Describe what happened"></textarea>
+          <button id="prepare-emergency" class="button button-dark" type="button" data-i18n="prepareAlert">Prepare emergency alert</button>
+          <p class="emergency-caveat" data-i18n="emergencyCaveat">For immediate danger, call your local emergency number directly. This demo cannot place calls or send messages.</p>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="history-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="savedOnDevice">SAVED ON THIS DEVICE</p>
+              <h2 id="history-heading" data-i18n="incidentHistory">Incident history</h2>
+            </div>
+            <span id="history-count" class="count-badge">0</span>
+          </div>
+          <p class="panel-intro" data-i18n="historyIntro">Your demo reports and alert events are stored in this browser.</p>
+          <ul id="incident-log" class="incident-log"></ul>
+        </section>
+      </div>
+      <footer class="page-footer">
+        <span data-i18n="footerPrivacy">Demo data stays in this browser on this device.</span>
+        <span data-i18n="footerIntegrations">Live maps, device sensors, messaging, and manufacturer services are not configured.</span>
+      </footer>
+    </main>
+  </body>
+</html>
